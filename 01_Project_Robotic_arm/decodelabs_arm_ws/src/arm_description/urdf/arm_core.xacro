@@ -1,0 +1,222 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================= Kinematic parameters (metres, radians) =================
+       These values MUST match the SolidWorks CAD model (see docs/SOLIDWORKS_GUIDE.md)
+       Zero pose: arm fully vertical, tool0 at z = 1.110 m.                       -->
+  <xacro:property name="PI"          value="3.14159265358979"/>
+
+  <xacro:property name="base_len"    value="0.10"/>   <!-- ground -> joint_1 -->
+  <xacro:property name="base_r"      value="0.09"/>
+  <xacro:property name="shoulder_len" value="0.05"/>  <!-- joint_1 -> joint_2 -->
+  <xacro:property name="shoulder_r"  value="0.07"/>
+  <xacro:property name="upper_len"   value="0.40"/>   <!-- joint_2 -> joint_3 -->
+  <xacro:property name="upper_r"     value="0.05"/>
+  <xacro:property name="fore_len"    value="0.35"/>   <!-- joint_3 -> joint_4 -->
+  <xacro:property name="fore_r"      value="0.045"/>
+  <xacro:property name="w1_len"      value="0.08"/>   <!-- joint_4 -> joint_5 -->
+  <xacro:property name="w1_r"        value="0.04"/>
+  <xacro:property name="w2_len"      value="0.07"/>   <!-- joint_5 -> joint_6 -->
+  <xacro:property name="w2_r"        value="0.04"/>
+  <xacro:property name="w3_len"      value="0.06"/>   <!-- joint_6 -> tool0  -->
+  <xacro:property name="w3_r"        value="0.035"/>
+
+  <!-- ================= Reusable macros ================= -->
+
+  <!-- Solid-cylinder inertia about its centroid -->
+  <xacro:macro name="cylinder_inertial" params="mass r l oz">
+    <inertial>
+      <origin xyz="0 0 ${oz}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${mass*(3.0*r*r + l*l)/12.0}" ixy="0.0" ixz="0.0"
+        iyy="${mass*(3.0*r*r + l*l)/12.0}" iyz="0.0"
+        izz="${mass*r*r/2.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Visual geometry: mesh (SolidWorks STL) or primitive fallback.
+       Meshes are modelled centred on the link visual origin (z = length/2),
+       spanning -l/2 .. +l/2, so both branches share the same <origin>.     -->
+  <xacro:macro name="geom_cyl" params="mesh r l">
+    <geometry>
+      <xacro:if value="${use_mesh}">
+        <mesh filename="package://arm_description/meshes/visual/${mesh}.stl" scale="1 1 1"/>
+      </xacro:if>
+      <xacro:unless value="${use_mesh}">
+        <cylinder radius="${r}" length="${l}"/>
+      </xacro:unless>
+    </geometry>
+  </xacro:macro>
+
+  <!-- ================= World anchor (fixes robot to ground in Gazebo) ===== -->
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child  link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= base_link ================= -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${base_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="base_link" r="${base_r}" l="${base_len}"/>
+      <material name="decode_dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${base_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${base_r}" length="${base_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="4.0" r="${base_r}" l="${base_len}" oz="${base_len/2}"/>
+  </link>
+
+  <!-- ================= joint_1 : base yaw (Z) ================= -->
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child  link="shoulder_link"/>
+    <origin xyz="0 0 ${base_len}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="150.0" velocity="3.14"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <origin xyz="0 0 ${shoulder_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="shoulder_link" r="${shoulder_r}" l="${shoulder_len}"/>
+      <material name="decode_green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${shoulder_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${shoulder_r}" length="${shoulder_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="2.5" r="${shoulder_r}" l="${shoulder_len}" oz="${shoulder_len/2}"/>
+  </link>
+
+  <!-- ================= joint_2 : shoulder pitch (Y) ================= -->
+  <joint name="joint_2" type="revolute">
+    <parent link="shoulder_link"/>
+    <child  link="upper_arm_link"/>
+    <origin xyz="0 0 ${shoulder_len}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="2.0944" effort="150.0" velocity="2.62"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0 0 ${upper_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="upper_arm_link" r="${upper_r}" l="${upper_len}"/>
+      <material name="decode_light_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${upper_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${upper_r}" length="${upper_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="3.5" r="${upper_r}" l="${upper_len}" oz="${upper_len/2}"/>
+  </link>
+
+  <!-- ================= joint_3 : elbow pitch (Y) ================= -->
+  <joint name="joint_3" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child  link="forearm_link"/>
+    <origin xyz="0 0 ${upper_len}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.6180" upper="2.6180" effort="100.0" velocity="2.62"/>
+    <dynamics damping="0.8" friction="0.4"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 ${fore_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="forearm_link" r="${fore_r}" l="${fore_len}"/>
+      <material name="decode_light_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${fore_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${fore_r}" length="${fore_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="2.5" r="${fore_r}" l="${fore_len}" oz="${fore_len/2}"/>
+  </link>
+
+  <!-- ================= joint_4 : wrist roll (Z) ================= -->
+  <joint name="joint_4" type="revolute">
+    <parent link="forearm_link"/>
+    <child  link="wrist_1_link"/>
+    <origin xyz="0 0 ${fore_len}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="28.0" velocity="3.93"/>
+    <dynamics damping="0.3" friction="0.2"/>
+  </joint>
+
+  <link name="wrist_1_link">
+    <visual>
+      <origin xyz="0 0 ${w1_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="wrist_1_link" r="${w1_r}" l="${w1_len}"/>
+      <material name="decode_green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${w1_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${w1_r}" length="${w1_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="1.2" r="${w1_r}" l="${w1_len}" oz="${w1_len/2}"/>
+  </link>
+
+  <!-- ================= joint_5 : wrist pitch (Y) ================= -->
+  <joint name="joint_5" type="revolute">
+    <parent link="wrist_1_link"/>
+    <child  link="wrist_2_link"/>
+    <origin xyz="0 0 ${w1_len}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="2.0944" effort="28.0" velocity="3.93"/>
+    <dynamics damping="0.3" friction="0.2"/>
+  </joint>
+
+  <link name="wrist_2_link">
+    <visual>
+      <origin xyz="0 0 ${w2_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="wrist_2_link" r="${w2_r}" l="${w2_len}"/>
+      <material name="decode_green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${w2_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${w2_r}" length="${w2_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="1.0" r="${w2_r}" l="${w2_len}" oz="${w2_len/2}"/>
+  </link>
+
+  <!-- ================= joint_6 : tool roll (Z) ================= -->
+  <joint name="joint_6" type="revolute">
+    <parent link="wrist_2_link"/>
+    <child  link="wrist_3_link"/>
+    <origin xyz="0 0 ${w2_len}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="28.0" velocity="3.93"/>
+    <dynamics damping="0.2" friction="0.1"/>
+  </joint>
+
+  <link name="wrist_3_link">
+    <visual>
+      <origin xyz="0 0 ${w3_len/2}" rpy="0 0 0"/>
+      <xacro:geom_cyl mesh="wrist_3_link" r="${w3_r}" l="${w3_len}"/>
+      <material name="decode_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${w3_len/2}" rpy="0 0 0"/>
+      <geometry><cylinder radius="${w3_r}" length="${w3_len}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="0.6" r="${w3_r}" l="${w3_len}" oz="${w3_len/2}"/>
+  </link>
+
+  <!-- ================= tool0 : tool flange frame (ISO 9787) ================= -->
+  <joint name="wrist_3_to_tool0" type="fixed">
+    <parent link="wrist_3_link"/>
+    <child  link="tool0"/>
+    <origin xyz="0 0 ${w3_len}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="tool0"/>
+
+</robot>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="decode_arm">
+
+  <!-- Set use_mesh:=true after exporting STLs from SolidWorks
+       (see docs/SOLIDWORKS_GUIDE.md). Default primitives keep the
+       kinematics identical either way. -->
+  <xacro:arg name="use_mesh" default="false"/>
+  <xacro:property name="use_mesh" value="$(arg use_mesh)"/>
+
+  <xacro:include filename="$(find arm_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find arm_description)/urdf/arm_core.xacro"/>
+  <xacro:include filename="$(find arm_description)/urdf/arm_ros2_control.xacro"/>
+  <xacro:include filename="$(find arm_description)/urdf/arm_gazebo.xacro"/>
+
+</robot>

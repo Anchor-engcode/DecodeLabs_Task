@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <material name="decode_dark_grey">
+    <color rgba="0.25 0.25 0.28 1.0"/>
+  </material>
+
+  <material name="decode_light_grey">
+    <color rgba="0.75 0.76 0.78 1.0"/>
+  </material>
+
+  <material name="decode_green">
+    <color rgba="0.42 0.56 0.35 1.0"/>
+  </material>
+
+  <material name="decode_orange">
+    <color rgba="0.95 0.55 0.10 1.0"/>
+  </material>
+
+</robot>
