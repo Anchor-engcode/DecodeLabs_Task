@@ -1,0 +1,25 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ---- Runtime artefacts (regenerated on every run) ----
+logs/*.log*
+output/images/*
+output/video/*
+output/screenshots/*
+output/reports/*
+!output/**/.gitkeep
+
+# The 20-image validation dataset IS versioned (required deliverable),
+# but any extra local captures dropped into data/ are not.
+data/captures/

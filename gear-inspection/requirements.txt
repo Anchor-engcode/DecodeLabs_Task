@@ -1,0 +1,7 @@
+# DecodeLabs Project 2 — Automated Quality Inspection (Computer Vision)
+# Tested on Windows 11 / Python 3.10 – 3.12.
+#
+# Install with:  pip install -r requirements.txt
+
+opencv-python>=4.8,<5      # full build (includes the HighGUI windows used for live view)
+numpy>=1.24,<3
