@@ -1,0 +1,5 @@
+# Python dependencies (all also installable via apt as python3-<name>;
+# setup.sh installs the apt variants, so pip is optional).
+numpy>=1.21
+PyYAML>=5.4
+pytest>=6.0

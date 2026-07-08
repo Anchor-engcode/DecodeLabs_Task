@@ -1,0 +1,9 @@
+nav_orchestrator:
+  ros__parameters:
+    use_sim_time: true
+    blocked_timeout_s: 3.0     # obstacle persists longer -> RE-ROUTE
+    periodic_replan_s: 5.0     # keep the plan in sync with the live map
+    max_plan_attempts: 3
+    retry_delay_s: 2.0
+    map_frame: map
+    base_frame: base_footprint

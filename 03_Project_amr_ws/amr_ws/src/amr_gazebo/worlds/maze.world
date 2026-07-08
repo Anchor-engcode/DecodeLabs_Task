@@ -1,0 +1,151 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="maze_world">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <!-- Exposes /gazebo/set_entity_state so the dynamic obstacle can be
+         moved at runtime (used by amr_gazebo/obstacle_mover). -->
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros>
+      <update_rate>10.0</update_rate>
+    </plugin>
+    <model name="maze">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="wall_outer_n">
+        <pose>0.0 5.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_outer_s">
+        <pose>0.0 -5.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_outer_e">
+        <pose>5.0 0.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 10.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 10.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_outer_w">
+        <pose>-5.0 0.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 10.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 10.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_1">
+        <pose>-2.5 -3.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 4.0 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 4.0 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_2">
+        <pose>-1.0 -1.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>3.0 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.0 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_3">
+        <pose>0.5 -2.25 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 2.5 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 2.5 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_4">
+        <pose>-3.0 2.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>4.0 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_5">
+        <pose>2.5 3.0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 4.0 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 4.0 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="wall_inner_6">
+        <pose>2.5 -3.75 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.15 2.5 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 2.5 0.5</size></box></geometry>
+          <material>
+            <ambient>0.35 0.37 0.42 1</ambient>
+            <diffuse>0.55 0.57 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

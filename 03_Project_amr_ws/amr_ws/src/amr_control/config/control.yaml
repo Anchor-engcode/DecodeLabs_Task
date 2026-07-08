@@ -1,0 +1,22 @@
+path_follower:
+  ros__parameters:
+    use_sim_time: true
+    control_rate_hz: 20.0
+    lookahead_m: 0.45
+    v_max: 0.25
+    w_max: 1.2
+    k_ang: 2.0
+    goal_tolerance_m: 0.18
+    rotate_in_place_threshold_rad: 0.8
+    slow_down_dist_m: 0.5
+    map_frame: map
+    base_frame: base_footprint
+
+obstacle_monitor:
+  ros__parameters:
+    use_sim_time: true
+    front_sector_deg: 60.0
+    safe_distance_m: 0.8       # start decelerating below this clearance
+    stop_distance_m: 0.35      # full stop below this clearance
+    hysteresis_m: 0.1
+    tanh_gain: 2.5             # v = v_max * tanh(gain * (d - stop))

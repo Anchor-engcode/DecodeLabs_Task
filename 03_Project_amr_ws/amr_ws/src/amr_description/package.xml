@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>amr_description</name>
+  <version>1.0.0</version>
+  <description>URDF/Xacro model of the DecodeLabs AMR (chassis, diff-drive wheels, caster, 2D LiDAR, IMU) with Gazebo plugin bindings.</description>
+  <maintainer email="trainee@decodelabs.tech">DecodeLabs Trainee</maintainer>
+  <license>MIT</license>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

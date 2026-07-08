@@ -1,0 +1,16 @@
+astar_planner:
+  ros__parameters:
+    use_sim_time: true
+    # 'manhattan' (deck default: exact on 4-way grids), 'euclidean',
+    # or 'zero'/'dijkstra' for the blind uniform-expansion baseline.
+    heuristic: manhattan
+    allow_diagonal: false            # keep 4-connected to match Manhattan
+    inflation_radius_m: 0.28         # robot half-diagonal (~0.25) + margin
+    occupied_threshold: 50
+    unknown_is_obstacle: false       # optimistic planning through unknown
+    nearest_free_search_m: 0.45
+    path_decimation: 3
+    map_frame: map
+    lidar_frame: lidar_link
+    scan_obstacle_persist_s: 8.0     # live overlay memory for re-routing
+    scan_obstacle_max_range_m: 3.0
